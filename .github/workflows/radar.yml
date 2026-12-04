@@ -30,7 +30,7 @@ jobs:
 
       - name: Restore latest radar.db from cache
         id: dbcache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: radar.db
           key: radar-db-${{ github.run_id }}-${{ github.run_attempt }}
@@ -52,7 +52,7 @@ jobs:
         run: python3 -c "import sqlite3; c = sqlite3.connect('radar.db'); c.execute('VACUUM'); c.close()"
 
       - name: Save radar.db to cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: radar.db
           key: radar-db-${{ github.run_id }}-${{ github.run_attempt }}
